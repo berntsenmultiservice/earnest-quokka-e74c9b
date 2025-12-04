@@ -1,0 +1,274 @@
+    <!DOCTYPE html>
+    <html lang="nb">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Takarbeid-takstige – Berntsen Multiservice</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <style>
+        :root {
+          --bg: #050608;
+          --bg-soft: #0b0d12;
+          --card-bg: #11141b;
+          --accent: #ff7a00;
+          --accent-soft: #ff9a32;
+          --text: #f5f5f5;
+          --muted: #a1a5b3;
+          --border: #ff7a0033;
+          --radius-lg: 18px;
+          --radius-md: 12px;
+        }
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          background:
+            radial-gradient(circle at top, #262a3b 0, #050608 48%) fixed,
+            var(--bg);
+          color: var(--text);
+          line-height: 1.6;
+        }
+        .page {
+          max-width: 1120px;
+          margin: 0 auto;
+          padding: 28px 16px 64px;
+        }
+        header {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          align-items: center;
+          margin-bottom: 26px;
+        }
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .brand-logo {
+          height: 44px;
+          background: #000;
+          border-radius: 999px;
+          padding: 3px 10px;
+        }
+        .brand-name {
+          font-size: 13px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .back-link {
+          font-size: 12px;
+          color: var(--muted);
+          text-decoration: none;
+          border-radius: 999px;
+          border: 1px solid #2c313d;
+          padding: 6px 12px;
+          background: #0f1218;
+        }
+        h1 {
+          font-size: 24px;
+          margin-bottom: 8px;
+        }
+        .intro {
+          color: var(--muted);
+          font-size: 14px;
+          margin-bottom: 18px;
+        }
+        .content-card {
+          background: var(--card-bg);
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--border);
+          padding: 18px 16px 20px;
+          margin-bottom: 24px;
+          box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+        }
+        .content-card h2 {
+          font-size: 18px;
+          margin-bottom: 6px;
+        }
+        .content-card p {
+          font-size: 14px;
+          color: var(--muted);
+          margin-bottom: 8px;
+        }
+        .steps {
+          list-style: none;
+          margin-top: 8px;
+          padding-left: 0;
+          font-size: 14px;
+          color: var(--muted);
+        }
+        .steps li {
+          margin-bottom: 6px;
+        }
+        .steps li::before {
+          content: "•";
+          margin-right: 6px;
+          color: var(--accent-soft);
+        }
+        .highlight {
+          color: var(--accent-soft);
+          font-weight: 500;
+        }
+        form {
+          display: grid;
+          gap: 10px;
+          margin-top: 10px;
+        }
+        label {
+          font-size: 13px;
+        }
+        input, select, textarea {
+          width: 100%;
+          border-radius: 9px;
+          border: 1px solid #2c313d;
+          padding: 7px 9px;
+          background: #0b0d12;
+          color: var(--text);
+          font-size: 13px;
+          resize: vertical;
+        }
+        textarea { min-height: 90px; }
+        .consent {
+          display: flex;
+          align-items: flex-start;
+          gap: 6px;
+          font-size: 12px;
+          color: var(--muted);
+          margin-top: 4px;
+        }
+        .consent input {
+          margin-top: 2px;
+          width: auto;
+        }
+        button[type="submit"] {
+          margin-top: 8px;
+          border-radius: 999px;
+          border: none;
+          padding: 9px 18px;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+          color: #000;
+          box-shadow: 0 0 18px rgba(255, 122, 0, 0.55);
+          justify-self: flex-start;
+        }
+        footer {
+          margin-top: 26px;
+          border-top: 1px solid #1d212d;
+          padding-top: 14px;
+          font-size: 12px;
+          color: var(--muted);
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 640px) {
+          header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="page">
+        <header>
+  <div class="brand">
+    <img src="images/logo-berntsen.png" alt="Berntsen Multiservice logo" class="brand-logo" />
+    <div class="brand-name">BERNTSEN MULTISERVICE</div>
+  </div>
+  <a href="index.html#tjenester" class="back-link">← Tilbake til forsiden</a>
+</header>
+
+<main>
+  <h1>Takarbeid og montering av takstige</h1>
+  <p class="intro">
+    Her får du en kjapp oversikt over hvordan takarbeid og montering av takstige utføres, og kan bestille befaring.
+    Timepris er 650 kr eks. mva, eller avtalt fastpris på hele jobben.
+  </p>
+
+  <section class="content-card">
+    <h2>Slik jobber vi på taket</h2>
+    <p>
+      Fokus er sikkerhet, riktig oppbygning og at taket holder seg tett. Jobben tilpasses taktype, høyde og adkomst.
+    </p>
+    <ul class="steps">
+      <li><span class="highlight">Befaring:</span> vi ser på tilstand, skader, type takstein og hvor stige må monteres.</li>
+      <li><span class="highlight">Forberedelse:</span> planlegging av innfesting, plassering av beslag og bærejern.</li>
+      <li><span class="highlight">Arbeid:</span> trygg ferdsel på tak, skifte/lekte ved behov, montering av godkjent takstige.</li>
+      <li><span class="highlight">Kontroll:</span> etterstramming, visuell sjekk og tilpasning etter krav fra feiervesenet.</li>
+    </ul>
+    <p>
+      Mange jobber prises som fastpris per prosjekt, men det er også mulig å ta arbeidet på timepris (650 kr eks. mva).
+    </p>
+  </section>
+
+  <section class="content-card" id="skjema">
+    <h2>Bestill befaring – takarbeid / takstige</h2>
+    <p>
+      Fyll ut skjemaet under, så tar jeg kontakt for å avtale tid og gå gjennom løsninger og pris.
+    </p>
+
+    <form name="befaring-takarbeid" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="befaring-takarbeid" />
+      <input type="hidden" name="tjeneste" value="Takarbeid og takstige" />
+
+      <label>
+        Navn
+        <input type="text" name="navn" required />
+      </label>
+
+      <label>
+        Adresse (der jobben skal utføres)
+        <input type="text" name="adresse" required />
+      </label>
+
+      <label>
+        Postnummer og sted
+        <input type="text" name="poststed" />
+      </label>
+
+      <label>
+        Telefon
+        <input type="tel" name="telefon" required />
+      </label>
+
+      <label>
+        E-post
+        <input type="email" name="epost" />
+      </label>
+
+      <label>
+        Hva gjelder det?
+        <textarea name="beskrivelse" placeholder="F.eks. montering av ny takstige, utbedring, utskiftning av takstein osv."></textarea>
+      </label>
+
+      <label>
+        Når passer det best med befaring?
+        <input type="text" name="tidspunkt" />
+      </label>
+
+      <div class="consent">
+        <input type="checkbox" name="samtykke" required />
+        <span>Jeg samtykker til at Berntsen Multiservice kan kontakte meg på telefon og/eller e-post om denne henvendelsen.</span>
+      </div>
+
+      <button type="submit">Send inn forespørsel</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>Berntsen Multiservice – Sandnes, Norge</span>
+  <span>Telefon: 929 39 628 · E-post: norman@berntsen-multiservice.no</span>
+</footer>
+
+      </div>
+    </body>
+    </html>

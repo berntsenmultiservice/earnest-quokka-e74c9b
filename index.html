@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <title>Berntsen Multiservice – Takvask, takarbeid, gravearbeid og småreparasjoner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Berntsen Multiservice tilbyr takvask, impregnering, takarbeid, takstige, gravearbeid og småreparasjoner i Sandnes og omegn. Timepris 650 kr eks. mva eller avtalt fastpris."
+  />
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-soft: #0b0d12;
+      --card-bg: #11141b;
+      --accent: #ff7a00;
+      --accent-soft: #ff9a32;
+      --text: #f5f5f5;
+      --muted: #a1a5b3;
+      --border: #ff7a0033;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #262a3b 0, #050608 48%) fixed,
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      border-radius: 999px;
+      background: #000;
+      padding: 4px 10px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #696f7f;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-contact strong {
+      color: var(--text);
+    }
+
+    .rate {
+      font-size: 12px;
+      color: var(--accent-soft);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #000;
+      box-shadow: 0 0 24px rgba(255, 122, 0, 0.55);
+    }
+
+    .btn-ghost {
+      background: #181b21;
+      border-color: #2c313d;
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent-soft);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #ffffff1a;
+      color: var(--muted);
+      background: rgba(15, 18, 25, 0.9);
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: #a9afbe;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #292d3c 0, #151721 68%);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      border: 1px solid #ffffff1a;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 0, 0.08), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(0, 140, 255, 0.06), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-card h2 {
+      font-size: 15px;
+    }
+
+    .hero-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-image {
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #ffffff1a;
+      background: #222;
+      max-height: 210px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 12px 12px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      border-color: rgba(255, 122, 0, 0.8);
+    }
+
+    .service-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #222;
+      border: 1px solid #ffffff10;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .service-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent-soft);
+    }
+
+    .service-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      max-width: 520px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .checklist li::before {
+      content: "✔";
+      margin-right: 8px;
+      color: var(--accent);
+    }
+
+    .logo-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-card img {
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #1d212d;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    footer span {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-contact {
+        align-items: flex-start;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .logo-card {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .btn-row {
+        width: 100%;
+      }
+      .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="images/logo-berntsen.png" alt="Berntsen Multiservice logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-name">BERNTSEN MULTISERVICE</div>
+          <div class="brand-sub">Takvask, takarbeid, gravearbeid og småreparasjoner</div>
+        </div>
+      </div>
+      <div class="header-contact">
+        <div><strong>Telefon:</strong> 929 39 628</div>
+        <div><strong>E-post:</strong> norman@berntsen-multiservice.no</div>
+        <div><strong>Org.nr:</strong> 926 553 526</div>
+        <div class="rate">Timepris: 650 kr eks. mva – eller avtalt fastpris på oppdrag.</div>
+        <div class="btn-row">
+          <a href="tel:+4792939628" class="btn btn-primary">Ring nå</a>
+          <a href="#tjenester" class="btn btn-ghost">Se tjenester</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>
+          Trygg <span>takvask, takarbeid</span> og
+          solide småjobber i Sandnes og omegn.
+        </h1>
+        <p>
+          En liten, fleksibel bedrift som gjør jobben skikkelig: takvask med impregnering,
+          takarbeid og takstiger, mindre gravejobber og praktiske småreparasjoner – uten tull.
+        </p>
+        <div class="hero-badges">
+          <div class="badge">Fallsikring & liftkompetanse</div>
+          <div class="badge">Sandnes / Stavanger-regionen</div>
+          <div class="badge">Timepris 650 kr eks. mva · fastpris etter avtale</div>
+        </div>
+        <div class="hero-meta">
+          Ledig kapasitet for nye oppdrag – ta kontakt for uforpliktende prat og prisoverslag.
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-top">
+            <div>
+              <h2>Takvask & taksikkerhet</h2>
+              <p>
+                Takvask, impregnering og montering av godkjent takstige
+                på en trygg og ansvarlig måte.
+              </p>
+            </div>
+            <div style="font-size: 11px; text-align: right; color: var(--muted);">
+              Sandnes & omegn<br />
+              Tak, høyde & småprosjekter
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="images/hero-takvask.jpg" alt="Takvask og arbeid på tak" />
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="tjenester">
+      <h2 class="section-title">Tjenester</h2>
+      <p class="section-sub">
+        Fire hovedkategorier – alt er fleksibelt. Pris kan tas på time (650 kr eks. mva) eller som fastpris etter avtale.
+      </p>
+
+      <div class="services">
+        <a href="takvask-impregnering.html" class="service-card" aria-label="Les mer om takvask og impregnering">
+          <div class="service-image">
+            <img src="images/service-takvask-impregnering.jpg" alt="Takvask og impregnering" />
+          </div>
+          <div class="service-title">Takvask og impregnering</div>
+          <div class="service-text">
+            Skånsom og grundig rengjøring av takstein med fjerning av mose, alger
+            og skitt. Påføring av impregnering som beskytter taket og forlenger levetiden.
+          </div>
+        </a>
+
+        <a href="takarbeid-takstige.html" class="service-card" aria-label="Les mer om takarbeid og montering av takstige">
+          <div class="service-image">
+            <img src="images/service-takarbeid-takstige.jpg" alt="Takarbeid og montering av takstige" />
+          </div>
+          <div class="service-title">Takarbeid og montering av takstige</div>
+          <div class="service-text">
+            Reparasjon av tak, bytte av takstein, lekting og generell oppgradering
+            av tak. Montering av LOBAS og andre godkjente takstiger etter krav fra feiervesenet.
+          </div>
+        </a>
+
+        <a href="gravearbeid.html" class="service-card" aria-label="Les mer om gravearbeid">
+          <div class="service-image">
+            <img src="images/service-gravearbeid.jpg" alt="Gravearbeid og grunnarbeid" />
+          </div>
+          <div class="service-title">Gravearbeid</div>
+          <div class="service-text">
+            Mindre gravejobber, grøfter, planering og klargjøring til prosjekter.
+            Fokus på kontrollert arbeid, ryddighet og god dialog underveis.
+          </div>
+        </a>
+
+        <a href="smaareparasjoner.html" class="service-card" aria-label="Les mer om småreparasjoner og vedlikehold">
+          <div class="service-image">
+            <img src="images/service-smaareparasjoner.jpg" alt="Småreparasjoner og vedlikehold" />
+          </div>
+          <div class="service-title">Småreparasjoner og vedlikehold</div>
+          <div class="service-text">
+            Alt av mindre oppdrag: justeringer, montering, praktiske fiksejobber
+            og generelt vedlikehold. Perfekt når du trenger en løsningsorientert
+            altmuligmann som faktisk møter opp.
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="om-oss">
+      <h2 class="section-title">Om Berntsen Multiservice</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Berntsen Multiservice er et lite, fleksibelt firma fra Sandnes som
+            tar på seg oppdrag der det trengs praktisk, pålitelig og grundig arbeid.
+          </p>
+          <p>
+            Spesialfeltet er tak – både vask, impregnering og arbeid i høyden –
+            men jeg tar også mindre gravejobber og ulike småreparasjoner for privatkunder.
+          </p>
+          <ul class="checklist">
+            <li>Timepris 650 kr eks. mva – eller avtalt fastpris på hele jobben</li>
+            <li>Erfaringsbasert arbeid i høyden med fokus på sikkerhet</li>
+            <li>Direkte kontakt med utførende – ingen mellomledd</li>
+            <li>30 % forskudd ved større jobber, resten etter utført arbeid</li>
+          </ul>
+        </div>
+        <div class="logo-card">
+          <img src="images/logo-berntsen.png" alt="Berntsen Multiservice logo" />
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Berntsen Multiservice – Sandnes, Norge</span>
+      <span>Telefon: 929 39 628 · E-post: norman@berntsen-multiservice.no · Org.nr: 926 553 526</span>
+    </footer>
+  </div>
+</body>
+</html>
